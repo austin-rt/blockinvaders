@@ -242,11 +242,10 @@ const gameOver = () => {
       level++;
       const restartTimer = setTimeout(restart, 1500);
     } else {
-      overlay.innerHTML = `<p>Game Over</p><p>Level: ${level}</p><p>Score: ${score}</p>`;
-      overlay.appendChild(replayButton);
       replayButton.innerText = 'Play again?';
       replayButton.classList.add('play');
       replayButton.classList.add('again');
+      leaderboard.present(overlay, replayButton, { level, score });
     }
     overlay.classList.remove('hidden');
   }
@@ -256,6 +255,7 @@ placePlayer();
 startGame();
 
 replayButton.addEventListener('click', () => {
+  leaderboard.dismiss(overlay);
   level = 1;
   score = 0;
   restart();

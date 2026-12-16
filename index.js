@@ -228,11 +228,10 @@ var gameOver = function () {
             var restartTimer = setTimeout(restart, 1500);
         }
         else {
-            overlay.innerHTML = "<p>Game Over</p><p>Level: ".concat(level, "</p><p>Score: ").concat(score, "</p>");
-            overlay.appendChild(replayButton);
             replayButton.innerText = 'Play again?';
             replayButton.classList.add('play');
             replayButton.classList.add('again');
+            leaderboard.present(overlay, replayButton, { level: level, score: score });
         }
         overlay.classList.remove('hidden');
     }
@@ -240,6 +239,7 @@ var gameOver = function () {
 placePlayer();
 startGame();
 replayButton.addEventListener('click', function () {
+    leaderboard.dismiss(overlay);
     level = 1;
     score = 0;
     restart();
